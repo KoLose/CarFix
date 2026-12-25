@@ -1,4 +1,4 @@
-# Build Avalonia app for Linux, serve UI through noVNC
+# Build Avalonia app for Linux ARM64 (Apple Silicon), serve UI through noVNC
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /src
 
@@ -10,7 +10,8 @@ RUN dotnet restore AvaloniaApp/AvaloniaApp.csproj
 COPY Domain/ Domain/
 COPY Infastructure/ Infastructure/
 COPY AvaloniaApp/ AvaloniaApp/
-RUN dotnet publish AvaloniaApp/AvaloniaApp.csproj -c Release -r linux-x64 --self-contained false -o /app/publish
+# Исправлено: linux-x64 -> linux-arm64 для Apple Silicon
+RUN dotnet publish AvaloniaApp/AvaloniaApp.csproj -c Release -r linux-arm64 --self-contained false -o /app/publish
 
 FROM mcr.microsoft.com/dotnet/runtime:9.0
 WORKDIR /app
